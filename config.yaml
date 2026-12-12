@@ -1,0 +1,90 @@
+# Auditable Prior Pipeline Configuration
+#
+# CSC2529 Computational Imaging
+# Sebastian Medrea
+#
+# Only the data paths need changing to rerun the full experiment. The results/
+# and sample_cases/ folders are enough for the analyze, figures and demo steps.
+
+# Data paths (only needed for "python run.py experiments")
+# images_dir and labels_dir follow the nnU-Net raw layout:
+#   images_dir/<case>_0000.nii.gz ... <case>_0003.nii.gz
+#   labels_dir/<case>.nii.gz
+# Each branch folder is an nnU-Net results folder trained with --npz, so it holds
+#   <branch>/fold_*/validation/<case>.npz   (out-of-fold probabilities)
+data:
+  images_dir: "~/csc2529/nnUNet_raw/Dataset202610_BratsPedsTCIA/imagesTr"
+  labels_dir: "~/csc2529/nnUNet_raw/Dataset202610_BratsPedsTCIA/labelsTr"
+  branches:
+    weighted_unet: "~/csc2529/nnUNet_results/Dataset202610_BratsPedsTCIA/nnUNetTrainer_Gamma07_Weighted_Short__nnUNetPlans__3d_fullres"
+    log_resenc: "~/csc2529/nnUNet_results/Dataset202610_BratsPedsTCIA/nnUNetTrainer_LoG_GammaInit07_Short__nnUNetResEncUNetMPlans__3d_fullres"
+  channels:                       # name: nnU-Net channel index (from dataset.json)
+    t1c: 0
+    t1n: 1
+    t2f: 2
+    t2w: 3
+
+# Output folders
+output:
+  cache_dir: "./cache"            # per-case intermediate results (safe to delete)
+  results_dir: "./results"        # experiment CSVs, tables go in results/tables
+  figures_dir: "./figures"        # report figures
+  sample_dir: "./sample_cases"    # cropped sample cases for the figures and demo
+
+# Cross-validation for the post-hoc parameters (fusion weights, lambda, baselines)
+# Every probability map is already out-of-fold for the networks, so any
+# patient-level split of the available cases is valid here.
+experiment:
+  n_folds: 5
+  seed: 2529
+  tune_cases_per_fold: 30         # training cases used to pick lambda in each fold
+  n_jobs: 8                       # parallel worker processes
+  max_cases: null                 # set e.g. 10 for a quick smoke test
+
+# Step 1: learned fusion
+fusion:
+  samples_tumor: 5000             # voxels per case from the band around the tumor
+  samples_background: 1000        # voxels per case from the rest of the head
+  band_margin_voxels: 5
+  l2: 0.001                       # pull towards the geometric mean when data is weak
+
+# Step 2: anatomy-guided prior
+prior:
+  region_image:                   # which sequence shows each region's boundary best
+    WT: t2f
+    TC: t2w
+    ET: t1c
+    CC: t2w
+  lambdas: [0.05, 0.1, 0.2, 0.4, 0.8]
+  edge_sigma_mm: 1.0              # smoothing before the edge indicator g
+  edge_percentile: 80             # c in g = 1 / (1 + |grad I|^2 / c^2)
+  scales_mm: [0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0]
+  sharp_mm: 1.5                   # sigma* below this is a sharp margin (h = 1)
+  gradual_mm: 3.0                 # sigma* above this is a gradual margin (h = floor)
+  h_floor: 0.2
+  presence_sigma_mm: 3.0          # coarse scale that decides where an edge exists at all
+
+# ADMM solver
+solver:
+  rho: 1.0
+  max_iters: 300
+  tol: 0.001
+  fft_workers: 1                  # keep at 1 when n_jobs > 1
+  support_threshold: 0.1          # crop around voxels with probability above this
+  margin_voxels: 10
+
+# Evaluation
+evaluation:
+  nsd_tolerance_mm: 1.0
+  shift_cap_mm: 20.0
+  strata:                         # boundary groups by sigma* at the true boundary
+    sharp: [0.0, 1.5]
+    intermediate: [1.5, 3.0]
+    gradual: [3.0, 100.0]
+
+# Baselines
+baselines:
+  labelwise:                      # 2023 BraTS-PEDs style search grid
+    weights: [0.0, 0.25, 0.5, 0.75, 1.0]
+    thresholds: [0.3, 0.4, 0.5, 0.6]
+    min_voxels: [0, 100]
