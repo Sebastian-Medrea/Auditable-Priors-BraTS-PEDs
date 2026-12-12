@@ -51,7 +51,7 @@ The full probability maps for all 257 cases are about 7 GB, so they are not in t
 
 2. **Get the sample cases** (only needed for `demo` and the image figures)
 
-   Unzip `sample_cases.zip` so the files sit in `sample_cases/BraTS-PED-xxxxx-000.npz`. You do not need to download or use all these sample cases as the methods work on the already trained probability maps.
+   Unzip `sample_cases.zip` so the files sit in `sample_cases/BraTS-PED-xxxxx-000.npz`. 
 
 ## Running
 
