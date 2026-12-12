@@ -1,0 +1,22 @@
+# Conda environment for the Auditable Prior pipeline (post-hoc steps only)
+#
+# Create:   conda env create -f environment.yml
+# Activate: conda activate auditable-priors
+#
+# The post-hoc pipeline runs on CPU and needs no PyTorch. Training the two
+# nnU-Net branches uses the MICCAI repo's own environment
+# (requirements/nnunetv2_training_freeze.txt, nnunetv2 2.7.0).
+# Tested with numpy 2.5, scipy 1.18, pandas 3.0, SimpleITK 2.5.
+
+name: auditable-priors
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - scipy>=1.11
+  - pandas>=2.1
+  - matplotlib>=3.8
+  - pyyaml>=6.0
+  - simpleitk>=2.3
