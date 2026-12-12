@@ -51,7 +51,7 @@ The full probability maps for all 257 cases are about 7 GB, so they are not in t
 
 2. **Get the sample cases** (only needed for `demo` and the image figures)
 
-   Unzip `sample_cases.zip` so the files sit in `sample_cases/BraTS-PED-xxxxx-000.npz`.
+   Unzip `sample_cases.zip` so the files sit in `sample_cases/BraTS-PED-xxxxx-000.npz`. You do not need to download or use all these sample cases as the methods work on the already trained probability maps.
 
 ## Running
 
@@ -141,5 +141,9 @@ Folder paths and the epoch count are set once in `hpc/env.sh`. Then point the `d
 | `learned_tv` | (vi) + Plain TV, W = λ |
 | `learned_tv_edge` | (vii) + Edge TV, W = λg |
 | `learned_tv_adaptive` | (viii) + Edge + margin TV (ours), W = λgh |
+
+## Acknowledgements and Collaboration
+
+Huge thanks to Len Luong for his expert advice and my amazing colleagues at the IMICS Lab at SickKids and Dr. Farzad Khalvati for his advice on segmentation literature! Thank you to Dr. David B. Lindell for an amazing semester and great lectures. DISCLAIMER: Claude was used to organize and format the structure of the HPC cluster batch scripts for training and pre-processing datasets as well as some help with understanding and walking through the optimizer math, minor debugging, and breaking down some literature. The header comment organization was also suggested by Claude yet the full code implementation and function headers were done by me. Report write-up was also done by me.
 | `learned_prune` | (ix) + Whole-fragment test |
 | `mean_tv_adaptive` | (x) Original ensemble + ours |
