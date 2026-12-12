@@ -141,9 +141,9 @@ Folder paths and the epoch count are set once in `hpc/env.sh`. Then point the `d
 | `learned_tv` | (vi) + Plain TV, W = λ |
 | `learned_tv_edge` | (vii) + Edge TV, W = λg |
 | `learned_tv_adaptive` | (viii) + Edge + margin TV (ours), W = λgh |
+| `learned_prune` | (ix) + Whole-fragment test |
+| `mean_tv_adaptive` | (x) Original ensemble + ours |
 
 ## Acknowledgements and Collaboration
 
 Huge thanks to Len Luong for his expert advice and my amazing colleagues at the IMICS Lab at SickKids and Dr. Farzad Khalvati for his advice on segmentation literature! Thank you to Dr. David B. Lindell for an amazing semester and great lectures. DISCLAIMER: Claude was used to organize and format the structure of the HPC cluster batch scripts for training and pre-processing datasets as well as some help with understanding and walking through the optimizer math, minor debugging, and breaking down some literature. The header comment organization was also suggested by Claude yet the full code implementation and function headers were done by me. Report write-up was also done by me.
-| `learned_prune` | (ix) + Whole-fragment test |
-| `mean_tv_adaptive` | (x) Original ensemble + ours |
