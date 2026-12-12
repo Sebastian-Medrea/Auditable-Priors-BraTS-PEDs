@@ -1,0 +1,19 @@
+a,b,region,mean_difference,p,p_holm
+(viii) + Edge + margin TV (ours),(iv) Label-wise thresholds,WT,-0.00279659510617626,0.13329445846487303,0.33552126910925684
+(viii) + Edge + margin TV (ours),(iv) Label-wise thresholds,TC,0.005749095267884433,8.634124590147978e-05,0.0004317062295073989
+(viii) + Edge + margin TV (ours),(iv) Label-wise thresholds,ET,-0.005257470525112659,0.11184042303641895,0.33552126910925684
+(viii) + Edge + margin TV (ours),(iv) Label-wise thresholds,NET,0.0036553325157695953,0.03863961182512181,0.15455844730048723
+(viii) + Edge + margin TV (ours),(iv) Label-wise thresholds,CC,0.012353648832245403,0.5404188870294454,0.5404188870294454
+(viii) + Edge + margin TV (ours),(iv) Label-wise thresholds,ED,0.17835849238006957,4.5326584305318424e-10,2.7195950583191056e-09
+(viii) + Edge + margin TV (ours),(v) Learned fusion,WT,-0.0004630717300909159,0.7127514186806553,1.0
+(viii) + Edge + margin TV (ours),(v) Learned fusion,TC,-0.00025062012943276546,0.44993455203589083,1.0
+(viii) + Edge + margin TV (ours),(v) Learned fusion,ET,0.040680508221039226,0.011380237076112616,0.05690118538056308
+(viii) + Edge + margin TV (ours),(v) Learned fusion,NET,0.0007889630925204219,0.42004351214649216,1.0
+(viii) + Edge + margin TV (ours),(v) Learned fusion,CC,0.12692735480112582,0.004420377342435943,0.026522264054615656
+(viii) + Edge + margin TV (ours),(v) Learned fusion,ED,-0.02299416287240215,0.049898618785398,0.199594475141592
+(x) Original ensemble + ours,(ii) Original ensemble,WT,-9.724858163748349e-05,6.078659671878675e-07,3.647195803127205e-06
+(x) Original ensemble + ours,(ii) Original ensemble,TC,0.0001739562190149645,5.001729035614514e-06,2.0006916142458057e-05
+(x) Original ensemble + ours,(ii) Original ensemble,ET,0.022654917187326134,1.2531981871440149e-06,6.265990935720074e-06
+(x) Original ensemble + ours,(ii) Original ensemble,NET,0.0009294764750187964,0.9641906093288732,1.0
+(x) Original ensemble + ours,(ii) Original ensemble,CC,0.07232026048040888,0.3520164684776247,1.0
+(x) Original ensemble + ours,(ii) Original ensemble,ED,0.0012701112091746164,0.8907063449654126,1.0
